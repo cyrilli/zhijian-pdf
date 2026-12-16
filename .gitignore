@@ -1,0 +1,31 @@
+# Personal documents and working files
+*.[Pp][Dd][Ff]
+!Artwork/Sample.pdf
+*.zip
+*.dmg
+*.app/
+*.log
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+# macOS, Xcode and local builds
+.DS_Store
+._*
+*.xcuserstate
+xcuserdata/
+.build/
+DerivedData/
+build/
+dist/
+*.dSYM/
+*.iconset/
+
+# Python and test environments
+.venv*/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
