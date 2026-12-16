@@ -13,7 +13,20 @@ export COPYFILE_DISABLE=1
 bash "$root/build.sh" "$work/纸间 PDF.app"
 (
     cd "$work"
-    /usr/bin/zip -q -X -r "$archive" "纸间 PDF.app"
+    # Mark the Chinese bundle name as UTF-8, preserve executable bits, and
+    # omit Finder metadata and extended attributes.
+    python3 -B - "$archive" <<'PY'
+from pathlib import Path
+import sys
+import zipfile
+
+with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
+    for path in sorted(Path("纸间 PDF.app").rglob("*")):
+        if path.is_symlink():
+            raise ValueError(f"Unexpected symlink in application: {path}")
+        if path.is_file() and path.name != ".DS_Store" and not path.name.startswith("._"):
+            z.write(path)
+PY
     mkdir check
     /usr/bin/ditto -x -k "$archive" check
     codesign --verify --deep --strict "check/纸间 PDF.app"
